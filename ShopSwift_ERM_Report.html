@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSwift — Enterprise Risk Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3c;
+    --navy-mid: #1a3160;
+    --blue: #1e4fa0;
+    --accent: #e8432d;
+    --accent-light: #ff6b55;
+    --gold: #c9933a;
+    --off-white: #f7f5f0;
+    --light-gray: #eceae4;
+    --mid-gray: #8a8782;
+    --text: #1c1a17;
+    --critical: #c0392b;
+    --high: #e67e22;
+    --medium: #2980b9;
+    --low: #27ae60;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(30,79,160,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,67,45,0.15) 0%, transparent 50%);
+  }
+  .cover-inner { position: relative; z-index: 1; max-width: 800px; }
+  .cover-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: var(--accent-light); }
+  .cover-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 24px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .cover-divider {
+    width: 60px; height: 3px;
+    background: var(--accent);
+    margin: 32px auto;
+  }
+  .cover-meta {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 2;
+  }
+  .cover-meta strong { color: rgba(255,255,255,0.7); font-weight: 500; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-break {
+    background: var(--navy-mid);
+    padding: 60px 40px;
+    margin: 0;
+  }
+  .section-break .container { display: flex; align-items: center; gap: 24px; }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 700;
+  }
+  .section-title-group p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 4px; }
+
+  /* ── CONTENT PAGES ── */
+  .page {
+    padding: 64px 40px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .page:last-child { border-bottom: none; }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--light-gray);
+  }
+
+  /* ── COMPANY INTRO ── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .intro-card {
+    background: white;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .intro-card h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .intro-card ul { list-style: none; padding: 0; }
+  .intro-card li {
+    padding: 6px 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .intro-card li:last-child { border-bottom: none; }
+  .intro-card p { font-size: 0.95rem; color: #444; line-height: 1.6; }
+
+  /* ── SERVICE CARDS ── */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--blue);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .service-card .emoji { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+  .service-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .service-card p { font-size: 0.9rem; color: #555; }
+
+  /* ── TECH STACK ── */
+  .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stack-group h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 12px;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--navy);
+    color: white;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag.light { background: var(--light-gray); color: var(--navy); }
+
+  /* ── TABLES ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .data-table thead tr {
+    background: var(--navy);
+    color: white;
+  }
+  .data-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .data-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--light-gray);
+    vertical-align: top;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover { background: #fafaf8; }
+
+  /* ── RISK BADGES ── */
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .badge-critical { background: #fdecea; color: var(--critical); }
+  .badge-high     { background: #fef3e7; color: var(--high); }
+  .badge-medium   { background: #e8f4fb; color: var(--medium); }
+  .badge-low      { background: #eafaf1; color: var(--low); }
+
+  .risk-id {
+    font-family: 'Source Sans 3', monospace;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--blue);
+    background: #eef2fb;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* ── SCORE FORMULA ── */
+  .formula-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 36px 40px;
+    text-align: center;
+    margin: 24px 0;
+  }
+  .formula-box .formula {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    margin-bottom: 20px;
+  }
+  .scale-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .scale-item { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+  .scale-item strong { display: block; color: white; font-size: 1rem; margin-bottom: 2px; }
+
+  /* ── RISK LEVEL TABLE ── */
+  .level-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .level-card {
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .level-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .level-card .score { font-size: 1.4rem; font-weight: 900; font-family: 'Playfair Display', serif; }
+  .level-card p { font-size: 0.78rem; margin-top: 8px; }
+  .level-critical { background: #fdecea; color: var(--critical); }
+  .level-high     { background: #fef3e7; color: var(--high); }
+  .level-medium   { background: #e8f4fb; color: var(--medium); }
+  .level-low      { background: #eafaf1; color: var(--low); }
+
+  /* ── TREATMENT STRATEGIES ── */
+  .treatment-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .treatment-card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    border-top: 4px solid;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .treatment-card.avoid   { border-color: var(--critical); }
+  .treatment-card.mitigate{ border-color: var(--blue); }
+  .treatment-card.transfer{ border-color: var(--gold); }
+  .treatment-card.accept  { border-color: #aaa; }
+  .treatment-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+  .treatment-card p { font-size: 0.9rem; color: #555; }
+
+  /* ── CONTROL CARDS ── */
+  .control-group-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--mid-gray);
+    margin: 32px 0 16px;
+  }
+  .control-group-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--light-gray);
+  }
+  .control-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: start;
+    gap: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .control-id {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .control-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .control-card p { font-size: 0.85rem; color: #555; line-height: 1.5; }
+  .control-tags { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+  .ctag {
+    font-size: 0.7rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 3px;
+    background: #eef2fb; color: var(--blue);
+  }
+
+  /* ── STAKEHOLDER MATRIX ── */
+  .matrix-row {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 200px 1fr 150px 120px;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .matrix-row.header {
+    background: var(--navy);
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+  .matrix-row > div { padding: 16px 18px; }
+  .matrix-row.header > div { padding: 12px 18px; }
+  .matrix-audience { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+  .matrix-info, .matrix-channel { font-size: 0.85rem; color: #555; }
+  .matrix-freq { font-size: 0.82rem; font-weight: 600; color: var(--blue); }
+
+  /* ── ESCALATION PROTOCOL ── */
+  .escalation-list { position: relative; padding-left: 0; }
+  .escalation-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+    align-items: start;
+  }
+  .esc-badge {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .esc-time {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    display: block;
+  }
+  .esc-content {
+    background: white;
+    border-radius: 8px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .esc-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .esc-content p { font-size: 0.88rem; color: #555; }
+
+  /* ── KRI TABLE ── */
+  .kri-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .kri-table th { background: var(--navy); color: white; padding: 12px 16px; text-align: left; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .kri-table td { padding: 13px 16px; border-bottom: 1px solid var(--light-gray); vertical-align: top; background: white; }
+  .kri-table tbody tr:hover td { background: #fafaf8; }
+  .threshold { font-weight: 700; color: var(--accent); }
+
+  /* ── TOOLS ── */
+  .tools-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .tool-card {
+    background: white;
+    border-radius: 8px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--navy-mid);
+  }
+  .tool-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 2px; }
+  .tool-type { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 8px; }
+  .tool-risks { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tool-card p { font-size: 0.85rem; color: #555; line-height: 1.5; }
+
+  /* ── REVIEW CADENCE ── */
+  .cadence-list { display: flex; flex-direction: column; gap: 12px; }
+  .cadence-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .cadence-freq {
+    background: var(--navy);
+    color: white;
+    padding: 16px 14px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cadence-detail { padding: 16px 20px; }
+  .cadence-detail h4 { font-size: 0.93rem; font-weight: 700; color: var(--navy); }
+  .cadence-detail p { font-size: 0.83rem; color: #666; margin-top: 2px; }
+
+  /* ── ESCALATION TRIGGERS ── */
+  .trigger-list { display: flex; flex-direction: column; gap: 14px; }
+  .trigger-row {
+    display: grid; grid-template-columns: 44px 1fr;
+    gap: 16px; align-items: start;
+  }
+  .trigger-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 1rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .trigger-body {
+    background: white;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .trigger-body h4 { font-size: 0.93rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .trigger-body p { font-size: 0.87rem; color: #555; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 40px 40px;
+    font-size: 0.82rem;
+    line-height: 2;
+  }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── NAV ── */
+  .toc {
+    background: white;
+    border-bottom: 1px solid var(--light-gray);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .toc-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc a {
+    display: block;
+    padding: 16px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--mid-gray);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .intro-grid, .service-grid, .stack-grid, .treatment-grid, .tools-grid { grid-template-columns: 1fr; }
+    .level-grid { grid-template-columns: repeat(2,1fr); }
+    .matrix-row { grid-template-columns: 1fr; }
+    .matrix-row.header { display: none; }
+    .control-card { grid-template-columns: 40px 1fr; }
+    .control-tags { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Cyber Security Risk Management Portfolio</div>
+    <h1>Shop<span>Swift</span></h1>
+    <div class="cover-subtitle">Enterprise Risk Management</div>
+    <div class="cover-divider"></div>
+    <p class="cover-meta">
+      <strong>Mark Magdy Ayoub</strong> — 2205040<br>
+      <strong>Ahmed Abdulrahman</strong> — 2205008<br>
+      <strong>Mohamed Ahmed Sobhi Alash</strong> — 2205044
+    </p>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#company">Company</a>
+    <a href="#assets">Assets</a>
+    <a href="#stakeholders">Stakeholders</a>
+    <a href="#risk-id">Risk ID</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#register">Register</a>
+    <a href="#treatment">Treatment</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#controls">Controls</a>
+    <a href="#communication">Communication</a>
+    <a href="#monitoring">Monitoring</a>
+  </div>
+</nav>
+
+<!-- SECTION 1 – COMPANY OVERVIEW -->
+<div class="section-break" id="company">
+  <div class="container">
+    <div class="section-num">01</div>
+    <div class="section-title-group">
+      <h2>Company Overview</h2>
+      <p>Who is ShopSwift and what do they operate?</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Who Is ShopSwift?</h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>Profile</h3>
+        <p>Mid-to-large scale e-commerce platform operating across <strong>North America and Europe</strong>. Dual-continent operations requiring cross-border logistics and multi-regulatory compliance.</p>
+      </div>
+      <div class="intro-card">
+        <h3>Specializations</h3>
+        <ul>
+          <li>Electronics</li>
+          <li>Home Goods</li>
+          <li>Fashion</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Key Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="emoji">🤖</span>
+        <h3>AI Recommendation</h3>
+        <p>Behavior-driven product discovery for personalized shopping experiences.</p>
+      </div>
+      <div class="service-card">
+        <span class="emoji">💳</span>
+        <h3>Payments</h3>
+        <p>Support for Credit, Digital Wallets, and Buy Now Pay Later (BNPL).</p>
+      </div>
+      <div class="service-card">
+        <span class="emoji">👤</span>
+        <h3>Account Management</h3>
+        <p>Secure user and order lifecycle management.</p>
+      </div>
+      <div class="service-card">
+        <span class="emoji">🚚</span>
+        <h3>Logistics</h3>
+        <p>Real-time tracking and delivery updates across two continents.</p>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Infrastructure Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <h3>Core Technology</h3>
+        <div class="tag-list">
+          <span class="tag">AWS Cloud</span>
+          <span class="tag">Global CDN</span>
+          <span class="tag">Load Balancers</span>
+          <span class="tag">Microservices APIs</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h3>Data Layers</h3>
+        <div class="tag-list">
+          <span class="tag light">Inventory DB</span>
+          <span class="tag light">Payment Gateways</span>
+          <span class="tag light">Recommendation Engine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 – ASSETS & STAKEHOLDERS -->
+<div class="section-break" id="assets">
+  <div class="container">
+    <div class="section-num">02</div>
+    <div class="section-title-group">
+      <h2>Assets &amp; Stakeholders</h2>
+      <p>Inventory of key assets and identification of stakeholders</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Key Assets Inventory</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Asset Type</th><th>Examples / Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>System</strong></td><td>Web servers, payment gateway, inventory DB, AI engine</td></tr>
+        <tr><td><strong>Data</strong></td><td>Customer PII, payment tokens, order history, hashed passwords</td></tr>
+        <tr><td><strong>Infrastructure</strong></td><td>AWS Cloud instances, CDNs, load balancers, internal APIs</td></tr>
+        <tr><td><strong>Users</strong></td><td>Customers, third-party sellers, system admins, support agents</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="page" id="stakeholders">
+  <div class="container">
+    <h2 class="page-title">Stakeholder Identification</h2>
+    <p style="color:#555; margin-bottom:28px;">Determining everyone who affects, uses, manages, secures, funds, supports, or depends on the software/service.</p>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>Internal</h3>
+        <ul>
+          <li>IT Teams</li>
+          <li>Security</li>
+          <li>Admins</li>
+          <li>Management</li>
+        </ul>
+      </div>
+      <div class="intro-card">
+        <h3>External</h3>
+        <ul>
+          <li>Customers</li>
+          <li>Investors</li>
+          <li>Suppliers</li>
+          <li>Regulators</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Stakeholder Priorities</h2>
+    <table class="data-table">
+      <thead><tr><th>Stakeholder</th><th>Key Priorities</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Customers</strong></td><td>Privacy, security, and order accuracy</td></tr>
+        <tr><td><strong>IT / Security</strong></td><td>System integrity and threat prevention</td></tr>
+        <tr><td><strong>Investors</strong></td><td>Revenue continuity, reputation, compliance</td></tr>
+        <tr><td><strong>Legal / Compliance</strong></td><td>GDPR, CCPA, and PCI DSS adherence</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 3 – RISK IDENTIFICATION -->
+<div class="section-break" id="risk-id">
+  <div class="container">
+    <div class="section-num">03</div>
+    <div class="section-title-group">
+      <h2>Risk Identification</h2>
+      <p>Discovering events that could negatively affect ShopSwift</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Risk Identification Process</h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>Brainstorming</h3>
+        <p>What can fail? What dependencies exist? What could cause breaches or outages? Scenarios are explored across all system layers and user interactions.</p>
+      </div>
+      <div class="intro-card">
+        <h3>Frameworks Used</h3>
+        <ul>
+          <li>OWASP</li>
+          <li>NIST</li>
+          <li>ISO 27001</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Data-Driven Review</h2>
+    <p style="color:#555; margin-bottom:20px;">Studying historical contexts to predict future risks:</p>
+    <table class="data-table">
+      <thead><tr><th>Review Area</th></tr></thead>
+      <tbody>
+        <tr><td>Previous system outages and root causes</td></tr>
+        <tr><td>Historical security incidents and near-misses</td></tr>
+        <tr><td>Failed project timelines or logic gaps</td></tr>
+        <tr><td>Past audit findings and compliance gaps</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="page-title" style="margin-top:48px;">Top Identified Risks</h2>
+    <table class="data-table">
+      <thead><tr><th>ID</th><th>Category</th><th>Risk Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="risk-id">R01</span></td><td>Cybersecurity</td><td>Data breach exposing customer PII</td></tr>
+        <tr><td><span class="risk-id">R04</span></td><td>Operational</td><td>Checkout outage during peak sales periods</td></tr>
+        <tr><td><span class="risk-id">R07</span></td><td>Financial</td><td>Payment gateway downtime causing revenue loss</td></tr>
+        <tr><td><span class="risk-id">R11</span></td><td>Compliance</td><td>GDPR violation from data processing error</td></tr>
+        <tr><td><span class="risk-id">R15</span></td><td>HR / Internal</td><td>Insider threat — employee selling customer data</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 4 – RISK SCORING -->
+<div class="section-break" id="scoring">
+  <div class="container">
+    <div class="section-num">04</div>
+    <div class="section-title-group">
+      <h2>Risk Analysis &amp; Scoring</h2>
+      <p>Quantifying probability and impact to prioritize action</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Scoring Methodology</h2>
+    <div class="formula-box">
+      <div class="formula">Risk Score = Likelihood × Impact</div>
+      <div class="scale-row">
+        <div class="scale-item"><strong>1 – 5</strong>Likelihood Scale<br><small>1 = Rare → 5 = Certain</small></div>
+        <div class="scale-item"><strong>1 – 5</strong>Impact Scale<br><small>1 = Insignificant → 5 = Catastrophic</small></div>
+        <div class="scale-item"><strong>1 – 25</strong>Score Range<br><small>Max risk score</small></div>
+      </div>
+    </div>
+    <p style="color:#777; font-size:0.85rem; font-style:italic;">Likelihood and impact values are determined using historical evidence, expert judgment, and business context.</p>
+
+    <h2 class="page-title" style="margin-top:48px;">Risk Levels &amp; Actions</h2>
+    <div class="level-grid" style="margin-bottom:36px;">
+      <div class="level-card level-critical">
+        <h3>Critical</h3>
+        <div class="score">19–25</div>
+        <p>Immediate executive action required.</p>
+      </div>
+      <div class="level-card level-high">
+        <h3>High</h3>
+        <div class="score">15–18</div>
+        <p>Senior management attention needed.</p>
+      </div>
+      <div class="level-card level-medium">
+        <h3>Medium</h3>
+        <div class="score">10–14</div>
+        <p>Management responsibility required.</p>
+      </div>
+      <div class="level-card level-low">
+        <h3>Low</h3>
+        <div class="score">1–9</div>
+        <p>Monitor via routine processes.</p>
+      </div>
+    </div>
+
+    <h2 class="page-title">Calculated Risk Scores</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>ID</th><th>Risk Description</th><th>Likelihood (L)</th><th>Impact (I)</th><th>Score</th><th>Level</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="risk-id">R01</span></td><td>Data breach (PII)</td><td>4</td><td>5</td><td><strong>20</strong></td><td><span class="badge badge-critical">Critical</span></td></tr>
+        <tr><td><span class="risk-id">R04</span></td><td>Checkout outage</td><td>3</td><td>5</td><td><strong>15</strong></td><td><span class="badge badge-high">High</span></td></tr>
+        <tr><td><span class="risk-id">R11</span></td><td>GDPR violation</td><td>3</td><td>4</td><td><strong>12</strong></td><td><span class="badge badge-medium">Medium</span></td></tr>
+        <tr><td><span class="risk-id">R07</span></td><td>Payment downtime</td><td>2</td><td>5</td><td><strong>10</strong></td><td><span class="badge badge-medium">Medium</span></td></tr>
+        <tr><td><span class="risk-id">R15</span></td><td>Insider data theft</td><td>2</td><td>5</td><td><strong>10</strong></td><td><span class="badge badge-medium">Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 5 – RISK REGISTER -->
+<div class="section-break" id="register">
+  <div class="container">
+    <div class="section-num">05</div>
+    <div class="section-title-group">
+      <h2>Risk Register</h2>
+      <p>Formal record of ownership, status, and scores</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Risk Register: Top 5</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>ID</th><th>Description</th><th>Score</th><th>Owner</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="risk-id">R01</span></td><td>Data breach – PII</td><td><strong>20</strong></td><td>CISO</td><td><span class="badge badge-critical">Open</span></td></tr>
+        <tr><td><span class="risk-id">R04</span></td><td>Checkout outage</td><td><strong>15</strong></td><td>VP Engineering</td><td><span class="badge badge-high">Open</span></td></tr>
+        <tr><td><span class="risk-id">R11</span></td><td>GDPR violation</td><td><strong>12</strong></td><td>DPO</td><td><span class="badge badge-medium">Open</span></td></tr>
+        <tr><td><span class="risk-id">R07</span></td><td>Payment downtime</td><td><strong>10</strong></td><td>Finance Director</td><td><span class="badge badge-medium">Open</span></td></tr>
+        <tr><td><span class="risk-id">R15</span></td><td>Insider data theft</td><td><strong>10</strong></td><td>HR + CISO</td><td><span class="badge badge-medium">Open</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:28px; display:flex; gap:24px; flex-wrap:wrap; font-size:0.85rem; color:#666;">
+      <div><strong style="color:var(--navy);">Open:</strong> Actively managed; controls deployed, but threat persists due to external factors.</div>
+      <div><strong style="color:var(--navy);">Monitor:</strong> Within tolerance but subject to periodic review to detect changes in profile.</div>
+    </div>
+    <p style="margin-top:16px; font-size:0.85rem; color:#777;"><em>Owners are assigned based on direct authority to deploy required controls and primary accountability for associated KRIs.</em></p>
+  </div>
+</div>
+
+<!-- SECTION 6 – TREATMENT -->
+<div class="section-break" id="treatment">
+  <div class="container">
+    <div class="section-num">06</div>
+    <div class="section-title-group">
+      <h2>Risk Treatment</h2>
+      <p>Strategies and mitigations for each priority risk</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Treatment Strategies</h2>
+    <div class="treatment-grid">
+      <div class="treatment-card avoid">
+        <h3>Avoid</h3>
+        <p>Eliminate the activity entirely. Example: tokenization of payment data removes it from scope.</p>
+      </div>
+      <div class="treatment-card mitigate">
+        <h3>Mitigate</h3>
+        <p>Apply technical or administrative controls. Examples: Encryption, MFA, PAM enforcement.</p>
+      </div>
+      <div class="treatment-card transfer">
+        <h3>Transfer</h3>
+        <p>Shift exposure to a third party. Examples: Cyber Insurance, vendor SLAs.</p>
+      </div>
+      <div class="treatment-card accept">
+        <h3>Accept</h3>
+        <p>Formal acknowledgment of residual risk where mitigation cost exceeds benefit. Example: competitive pressure scenarios.</p>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Mitigation: Critical &amp; High Risks</h2>
+    <table class="data-table">
+      <thead><tr><th>Risk</th><th>Mitigation Measures</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-id">R01</span><br><small>Data Breach</small></td>
+          <td>AES-256 encryption, TLS 1.3, Mandatory MFA, DLP deployment, annual penetration testing</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R04</span><br><small>Checkout Outage</small></td>
+          <td>AWS Auto Scaling, Multi-AZ deployment, redundant load balancers, Chaos Engineering exercises</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R07</span><br><small>Payment Downtime</small></td>
+          <td>Active-active config (Stripe + Adyen), 30s failover detection, 99.9% uptime KRI</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R15</span><br><small>Insider Data Theft</small></td>
+          <td>Background screening, PAM enforcement (Least Privilege), User Behavior Analytics (UBA)</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R11</span><br><small>GDPR Violation</small></td>
+          <td>Data minimisation, consent management platform, SAR automation, DPO reviews</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 7 – COMPLIANCE -->
+<div class="section-break" id="compliance">
+  <div class="container">
+    <div class="section-num">07</div>
+    <div class="section-title-group">
+      <h2>Compliance Mapping</h2>
+      <p>Regulatory frameworks embedded in risk treatment</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Compliance Framework Mapping</h2>
+    <p style="color:#555; margin-bottom:24px;">Compliance is embedded into ShopSwift's risk treatment and control selection decisions across North America and Europe.</p>
+    <table class="data-table">
+      <thead><tr><th>Framework</th><th>Focus</th><th>Relevant Risks</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GDPR</strong></td><td>EU Personal Data Protection</td><td><span class="risk-id">R11</span> <span class="risk-id">R01</span> <span class="risk-id">R15</span></td></tr>
+        <tr><td><strong>PCI DSS v4.0</strong></td><td>Payment Security</td><td><span class="risk-id">R07</span> <span class="risk-id">R01</span></td></tr>
+        <tr><td><strong>NIST CSF 2.0</strong></td><td>Governance Model</td><td>All (R01–R15)</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="page-title" style="margin-top:48px;">Privacy Obligations</h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>GDPR</h3>
+        <ul>
+          <li>72-hour breach notification</li>
+          <li>Data minimisation principle</li>
+          <li>Subject Rights (SAR) fulfillment</li>
+        </ul>
+      </div>
+      <div class="intro-card">
+        <h3>CCPA / CPRA</h3>
+        <ul>
+          <li>Right to opt-out of data sales</li>
+          <li>Deletion on request</li>
+          <li>Sensitive information controls</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Standards Framework</h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <h3>ISO/IEC 27001:2022</h3>
+        <p>Annex A controls as a baseline; bi-annual internal audits; continuous evidence collection for audit readiness.</p>
+      </div>
+      <div class="intro-card">
+        <h3>NIST CSF 2.0</h3>
+        <p>Six functions as the overarching security model: <strong>Govern, Identify, Protect, Detect, Respond, Recover.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8 – SECURITY CONTROLS -->
+<div class="section-break" id="controls">
+  <div class="container">
+    <div class="section-num">08</div>
+    <div class="section-title-group">
+      <h2>Security Controls</h2>
+      <p>Three control layers addressing the five priority risks</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+
+    <div class="control-group-title">🛡 Preventive Controls — Stop threats before they happen</div>
+
+    <div class="control-card">
+      <div class="control-id">P1</div>
+      <div>
+        <h4>Multi-Factor Authentication (MFA)</h4>
+        <p>Mandatory for all admin &amp; DevOps accounts. Optional MFA offered to consumers.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R03</span><span class="ctag">R15</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">P2</div>
+      <div>
+        <h4>Privileged Access Management (PAM)</h4>
+        <p>Just-in-time access via CyberArk/HashiCorp Vault. Sessions recorded &amp; time-limited.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R03</span><span class="ctag">R15</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">P3</div>
+      <div>
+        <h4>Data Encryption (AES-256 / TLS 1.3)</h4>
+        <p>All databases encrypted at rest; TLS 1.3 in transit. Key rotation every 90 days via AWS KMS.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R15</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">P4</div>
+      <div>
+        <h4>Data Loss Prevention (DLP)</h4>
+        <p>DLP agents on endpoints &amp; email gateway; blocks PII/payment token exfiltration.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R15</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">P7</div>
+      <div>
+        <h4>Payment Gateway Redundancy</h4>
+        <p>Active-active Stripe + Adyen configuration with 30-second automatic failover.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R07</span></div>
+    </div>
+
+    <div class="control-group-title">🔍 Detective Controls — Identify threats in real time</div>
+
+    <div class="control-card">
+      <div class="control-id">D1</div>
+      <div>
+        <h4>SIEM (Splunk / AWS Security Hub)</h4>
+        <p>Centralised log aggregation with real-time correlation. 90-day hot + 1-year cold retention.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R03</span><span class="ctag">R15</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">D2</div>
+      <div>
+        <h4>User Behaviour Analytics (UBA)</h4>
+        <p>Baselines normal behaviour; alerts on off-hours logins, bulk exports &amp; anomalous access.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R15</span><span class="ctag">R03</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">D3</div>
+      <div>
+        <h4>Intrusion Detection System (IDS)</h4>
+        <p>Network-based IDS (Suricata) monitors east-west VPC traffic; host-based on critical servers.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">D4</div>
+      <div>
+        <h4>Penetration Testing (CREST-certified)</h4>
+        <p>Annual external pentest; quarterly internal vulnerability assessments; continuous bug-bounty program.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R03</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">D5</div>
+      <div>
+        <h4>GDPR Compliance Monitoring (Drata/Vanta)</h4>
+        <p>Automated evidence collection for PCI DSS and ISO 27001; continuous control testing.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R11</span></div>
+    </div>
+
+    <div class="control-group-title">🔧 Corrective Controls — Recover quickly from incidents</div>
+
+    <div class="control-card">
+      <div class="control-id">C1</div>
+      <div>
+        <h4>Offline Backup &amp; Recovery</h4>
+        <p>Daily incremental + weekly full backups to air-gapped S3 Glacier. RTO ≤ 4h | RPO ≤ 24h. Quarterly restore tests.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R04</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">C2</div>
+      <div>
+        <h4>Incident Response Plan (IRP)</h4>
+        <p>Documented runbooks per risk scenario. Roles: Incident Commander, Legal, Comms. Bi-annual tabletop exercises.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R01</span><span class="ctag">R03</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">C3</div>
+      <div>
+        <h4>Payment Gateway Failover</h4>
+        <p>Active-active Stripe + Adyen. Auto-failover within 30 seconds of degradation detection.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R07</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">C4</div>
+      <div>
+        <h4>Auto-Scaling &amp; High Availability</h4>
+        <p>AWS Auto Scaling Groups with multi-AZ. Redundant load balancers. GameDay chaos engineering exercises.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R04</span></div>
+    </div>
+    <div class="control-card">
+      <div class="control-id">C5</div>
+      <div>
+        <h4>GDPR Breach Response &amp; SAR Automation</h4>
+        <p>DPO-led breach notification workflow. Automated subject access request (SAR) processing within required timelines.</p>
+      </div>
+      <div class="control-tags"><span class="ctag">R11</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 9 – COMMUNICATION -->
+<div class="section-break" id="communication">
+  <div class="container">
+    <div class="section-num">09</div>
+    <div class="section-title-group">
+      <h2>Risk Communication</h2>
+      <p>Right information to the right audience at the right time</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Stakeholder Communication Matrix</h2>
+
+    <div class="matrix-row header">
+      <div>Audience</div><div>Information Shared</div><div>Channel</div><div>Frequency</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-audience">Board of Directors</div>
+      <div class="matrix-info">Overall risk posture, critical/high risks, compliance status</div>
+      <div class="matrix-channel">Formal PDF report + executive dashboard</div>
+      <div class="matrix-freq">Quarterly</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-audience">CEO / CTO / CFO</div>
+      <div class="matrix-info">Risk register summary, KRI trends, incident updates</div>
+      <div class="matrix-channel">Live executive dashboard + monthly briefing</div>
+      <div class="matrix-freq">Monthly (real-time)</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-audience">CISO / Security Mgr</div>
+      <div class="matrix-info">Threat intel, SIEM alerts, pentest findings</div>
+      <div class="matrix-channel">SIEM dashboards, Jira, weekly stand-up</div>
+      <div class="matrix-freq">Daily / Weekly</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-audience">IT / DevOps Team</div>
+      <div class="matrix-info">Operational KRIs, infra health, on-call incidents</div>
+      <div class="matrix-channel">PagerDuty, Slack #incidents, runbooks</div>
+      <div class="matrix-freq">Real-time</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-audience">Compliance &amp; Legal</div>
+      <div class="matrix-info">Regulatory changes, audit findings, breach notifications</div>
+      <div class="matrix-channel">Drata/Vanta platform, legal review meetings</div>
+      <div class="matrix-freq">Weekly / Immediate</div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Communication Escalation Protocol</h2>
+    <p style="color:#555; margin-bottom:28px;">Five-level response path from alert to regulatory notification.</p>
+    <div class="escalation-list">
+      <div class="escalation-step">
+        <div class="esc-badge">L1<span class="esc-time">0–15 min</span></div>
+        <div class="esc-content"><h4>Detection &amp; Alert</h4><p>SIEM/monitoring fires alert. On-call engineer or SOC analyst performs triage.</p></div>
+      </div>
+      <div class="escalation-step">
+        <div class="esc-badge">L2<span class="esc-time">≤ 30 min</span></div>
+        <div class="esc-content"><h4>Incident Confirmation</h4><p>Security Manager notified via PagerDuty. Jira ticket opened with P1–P4 severity classification.</p></div>
+      </div>
+      <div class="escalation-step">
+        <div class="esc-badge">L3<span class="esc-time">≤ 1 hr</span></div>
+        <div class="esc-content"><h4>Management Notification</h4><p>CISO &amp; VP Engineering notified for P1/P2 incidents. Bridge call convened within 2 hours.</p></div>
+      </div>
+      <div class="escalation-step">
+        <div class="esc-badge">L4<span class="esc-time">≤ 4 hrs</span></div>
+        <div class="esc-content"><h4>Executive &amp; Legal</h4><p>CEO, CFO &amp; Legal Counsel engaged if customer data is impacted or outage exceeds 2 hours.</p></div>
+      </div>
+      <div class="escalation-step">
+        <div class="esc-badge">L5<span class="esc-time">≤ 72 hrs</span></div>
+        <div class="esc-content"><h4>Regulatory Notification</h4><p>GDPR supervisory authority notified. Affected data subjects informed without undue delay.</p></div>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Communication by Risk</h2>
+    <table class="data-table">
+      <thead><tr><th>Risk</th><th>Level</th><th>Notification Obligations</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-id">R01</span> Data Breach</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>GDPR 72-hr supervisory authority notice. Affected customers notified. CEO + Legal engaged at L4.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R04</span> Checkout Outage</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Status page updated immediately. PagerDuty alert to SRE on-call. Executive bridge call if &gt; 2 hrs.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R07</span> Payment Gateway Down</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>Finance Director + DevOps alerted via PagerDuty. Auto-failover activates; status page updated for customers.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R11</span> GDPR Violation</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>DPO leads response. Compliance platform (Drata) generates evidence. Regulatory authority notified within 72 hrs.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R15</span> Insider Data Theft</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>HR + CISO co-own. UBA alert triggers L2 immediately. Legal engaged for potential criminal referral.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 10 – MONITORING -->
+<div class="section-break" id="monitoring">
+  <div class="container">
+    <div class="section-num">10</div>
+    <div class="section-title-group">
+      <h2>Risk Monitoring &amp; Review</h2>
+      <p>KRIs, tooling, cadence, and escalation triggers</p>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="container">
+    <h2 class="page-title">Key Risk Indicators (KRIs)</h2>
+    <p style="color:#555; margin-bottom:24px;">Quantitative tripwires that trigger escalation for the five priority risks.</p>
+    <table class="kri-table">
+      <thead>
+        <tr><th>Risk</th><th>Key Risk Indicator</th><th>Threshold</th><th>Owner</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-id">R01</span> Data Breach</td>
+          <td>DLP violations/week; unauthorised access alerts</td>
+          <td class="threshold">&gt; 5 violations/week</td>
+          <td>CISO</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R04</span> Checkout Outage</td>
+          <td>Checkout error rate (%); P99 latency; failed payments/hr</td>
+          <td class="threshold">Error rate &gt; 1%</td>
+          <td>VP Engineering</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R07</span> Payment Gateway</td>
+          <td>Gateway uptime (%); failed transaction retries/hr</td>
+          <td class="threshold">Uptime &lt; 99.9%</td>
+          <td>Finance Director</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R11</span> GDPR Violation</td>
+          <td>Overdue SARs; data retention policy breaches</td>
+          <td class="threshold">Any overdue SAR</td>
+          <td>DPO</td>
+        </tr>
+        <tr>
+          <td><span class="risk-id">R15</span> Insider Threat</td>
+          <td>UBA anomaly alerts/week; off-hours bulk data exports</td>
+          <td class="threshold">Any confirmed anomaly</td>
+          <td>HR + CISO</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="page-title" style="margin-top:48px;">Monitoring Tools &amp; Techniques</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">Splunk / AWS Security Hub</div>
+        <div class="tool-type">SIEM</div>
+        <div class="tool-risks"><span class="ctag">R01</span><span class="ctag">R03</span><span class="ctag">R15</span></div>
+        <p>Centralised log correlation, real-time alerting, 90-day hot + 1-year cold log retention.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">CrowdStrike Falcon</div>
+        <div class="tool-type">EDR</div>
+        <div class="tool-risks"><span class="ctag">R01</span><span class="ctag">R03</span></div>
+        <p>Endpoint behavioural monitoring, ransomware detection, automated threat containment.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">AWS CloudWatch &amp; X-Ray</div>
+        <div class="tool-type">Infra Monitor</div>
+        <div class="tool-risks"><span class="ctag">R04</span><span class="ctag">R07</span></div>
+        <p>Service health metrics, P99 latency, error rates and distributed tracing for checkout/payment.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Drata / Vanta</div>
+        <div class="tool-type">Compliance Automation</div>
+        <div class="tool-risks"><span class="ctag">R11</span></div>
+        <p>Continuous evidence collection for ISO 27001, SOC 2 &amp; PCI DSS. Audit-readiness dashboard.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Jira Service Management</div>
+        <div class="tool-type">Risk Tracking</div>
+        <div class="tool-risks"><span class="ctag">R01–R15</span></div>
+        <p>Centralised risk register, incident ticketing, SLA tracking and KRI trend reporting.</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Chaos Engineering (GameDay)</div>
+        <div class="tool-type">Resilience Testing</div>
+        <div class="tool-risks"><span class="ctag">R04</span><span class="ctag">R07</span></div>
+        <p>Simulated failure injection to validate auto-scaling, failover and recovery procedures.</p>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Review Frequency &amp; Schedule</h2>
+    <div class="cadence-list">
+      <div class="cadence-row">
+        <div class="cadence-freq">Daily</div>
+        <div class="cadence-detail">
+          <h4>KRI Dashboard</h4>
+          <p>SOC / On-call engineers — Automated threshold checks; immediate alert if any KRI breached.</p>
+        </div>
+      </div>
+      <div class="cadence-row">
+        <div class="cadence-freq">Weekly</div>
+        <div class="cadence-detail">
+          <h4>Security Ops Stand-up</h4>
+          <p>CISO, Security Mgr, DevOps — Review SIEM alerts, open incidents and emerging threat intelligence.</p>
+        </div>
+      </div>
+      <div class="cadence-row">
+        <div class="cadence-freq">Monthly</div>
+        <div class="cadence-detail">
+          <h4>Risk Register Update + Executive Briefing</h4>
+          <p>All risk owners + DPO — Reassess scores, update mitigation progress; KRI trends and strategic exposure for C-suite.</p>
+        </div>
+      </div>
+      <div class="cadence-row">
+        <div class="cadence-freq">Quarterly</div>
+        <div class="cadence-detail">
+          <h4>Full Risk Assessment</h4>
+          <p>All risk owners + Executive Team — Complete re-evaluation of all 15 risks; update heat map.</p>
+        </div>
+      </div>
+      <div class="cadence-row">
+        <div class="cadence-freq">Annually</div>
+        <div class="cadence-detail">
+          <h4>External Penetration Test</h4>
+          <p>CREST-certified third party — Validate control effectiveness against evolving attack techniques.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="page-title" style="margin-top:48px;">Escalation Triggers</h2>
+    <p style="color:#555; margin-bottom:24px;">Five conditions that activate an out-of-cycle risk review.</p>
+    <div class="trigger-list">
+      <div class="trigger-row">
+        <div class="trigger-num">T1</div>
+        <div class="trigger-body">
+          <h4>KRI Threshold Breach</h4>
+          <p>Any KRI exceeding its defined threshold triggers an immediate alert to the risk owner and a 24-hour remediation assessment.</p>
+        </div>
+      </div>
+      <div class="trigger-row">
+        <div class="trigger-num">T2</div>
+        <div class="trigger-body">
+          <h4>Risk Score Jump (≥ 4 pts)</h4>
+          <p>If any risk score increases by 4+ points (e.g. due to a new exploit), it is escalated to the CISO and added to the next executive briefing.</p>
+        </div>
+      </div>
+      <div class="trigger-row">
+        <div class="trigger-num">T3</div>
+        <div class="trigger-body">
+          <h4>New Regulatory Requirement</h4>
+          <p>Any new or amended regulation affecting ShopSwift triggers an ad-hoc compliance gap assessment within 30 days of publication.</p>
+        </div>
+      </div>
+      <div class="trigger-row">
+        <div class="trigger-num">T4</div>
+        <div class="trigger-body">
+          <h4>Material Security Incident</h4>
+          <p>Any confirmed P1/P2 incident triggers a post-incident risk review within 5 business days to reassess scores and update mitigation plans.</p>
+        </div>
+      </div>
+      <div class="trigger-row">
+        <div class="trigger-num">T5</div>
+        <div class="trigger-body">
+          <h4>Significant Business Change</h4>
+          <p>Entry into a new market, major feature launch, or onboarding of a critical third-party vendor triggers a targeted risk assessment before go-live.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ShopSwift Enterprise Risk Management Strategy</strong><br>
+  Prepared for Cyber Security Risk Management Portfolio<br>
+  Mark Magdy Ayoub · Ahmed Abdulrahman · Mohamed Ahmed Sobhi Alash
+</footer>
+
+</body>
+</html>
